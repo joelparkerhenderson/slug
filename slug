@@ -1,0 +1,42 @@
+#!/bin/sh
+
+# slug: change the text to be a slug.
+#
+# Examples:
+#
+#     $ echo "Foo Goo Hoo" | slug
+#     foo-goo-hoo
+#
+#     $ echo "Can't Stop Won't Stop" | slug
+#     cant-stop-wont-stop
+#
+#     $ echo "Foo (Goo) Hoo" | slug
+#     foo-hoo
+# 
+# The script does this:
+#
+#   * Tranlate to ASCII.
+#
+#   * Delete any parenthetical.
+# 
+#   * Translate any non-alphanumeric to a separator i.e. hyphen-minus.
+#
+#   * Flatten any separator run.
+# 
+#   * Trim any leading/trailing separator.
+#
+#   * Change case to lower case.
+#
+# ## Tracking
+#
+# - Package: change-case
+# - Website: https://github.com/sixarm/slug
+# - Cloning: https://github.com/sixarm/slug
+# - Version: 1.0.0
+# - Created: 2026-03-11T08:39:00Z
+# - Updated: 2026-03-11T08:39:00Z
+# - License: GPL-2.0 or GPL-3.0 or contact us for custom
+# - Contact: Joel Parker Henderson (joel@joelparkerhenderson.com)
+# - Tracker: c7197a67f4bd7b22c157e8316a5ad070
+
+iconv -t ascii//TRANSLIT | sed -E -e 's/\([^\)]*\)//' -e 's/[^[:alnum:]]+/-/g' -e 's/^-+|-+$//g' | tr '[:upper:]' '[:lower:]'
